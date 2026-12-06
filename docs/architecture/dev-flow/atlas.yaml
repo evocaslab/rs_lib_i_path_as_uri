@@ -1,0 +1,13 @@
+# rs_lib_i_path_as_uri's path from commit to a release as an Atlas model (HQ practices/dev-flow.md). Hand-written: update
+# it with any change to a hook, workflow, recipe or release step.
+format: atlas/0
+workspace: dev-flow
+title: "path_as_uri dev flow: tiers and release gate"
+sources:
+  - {
+      repo: evocaslab/rs_lib_i_path_as_uri,
+      path: .,
+      model: docs/architecture/dev-flow/,
+    }
+imports: []
+exports: []

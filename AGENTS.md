@@ -26,7 +26,10 @@ check` and `cargo package`. `just q-fast`: hooks only, no network. `just q-test`
 - Change repo files with the Edit and Write tools, never `cat >`, `sed -i` or a heredoc through Bash: the command guard
   denies them and every denial costs a turn. For a change in many files, Write a script and run it. Reasons:
   [practices/agent-instructions.md](https://github.com/evocaslab/hq/blob/main/practices/agent-instructions.md).
-- Conformance: edit-rule-present
+- Conformance: edit-rule-present, dev-flow
+- Development flow: this repo follows [HQ dev-flow](https://github.com/evocaslab/hq/blob/main/practices/dev-flow.md)
+  (kind: library published to crates.io; no T1 and no scheduled T4; release by `release.yml`, tag `vX.Y.Z`); its path
+  is the Atlas model `docs/architecture/dev-flow/`, updated with any change to a hook, workflow or release step.
 - Every public function documents `# Errors` / `# Panics` and has a doc test; the gate builds docs with warnings as errors.
   Tests must pass on Linux, macOS and Windows (CI runs all three).
 - Dependencies: caret requirements, `cargo update` in its own commit with the lock diff read; `cargo deny check` is clean.
