@@ -1,0 +1,6 @@
+id: t2
+kind: component
+name: "T2 landing gate"
+tags: [tier]
+lane: Land
+description: "Locally `just q-check` (hooks on all files, cargo deny, cargo package; an AGENTS.md rule). On the pull request ci.yml runs; only its `gate` job (the prek hooks) is required. The deny, package, test (Linux, macOS, Windows) and msrv jobs run but do not block the merge."
