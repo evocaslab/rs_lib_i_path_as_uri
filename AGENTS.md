@@ -30,7 +30,7 @@ check` and `cargo package`. `just q-fast`: hooks only, no network. `just q-test`
 - Development flow: this repo follows [HQ dev-flow](https://github.com/evocaslab/hq/blob/main/practices/dev-flow.md)
   (kind: library published to crates.io; no T1 and no scheduled T4; release by `release.yml`, tag `vX.Y.Z`); its path
   is the Atlas model `docs/architecture/dev-flow/`, updated with any change to a hook, workflow or release step.
-- T0 commit: the prek commit hooks. T1 push: none. T2 landing: a pull request with the required check `gate`. T3 after
+- T0 commit: the `prek` commit hooks. T1 push: none. T2 landing: a pull request with the required check `gate`. T3 after
   merge: `ci.yml` and `release.yml` on `main` (the latter publishes an untagged version). T4 nightly: none. A red T3
   or T4 blocks a deploy and a release tag, never a landing.
 - A refusal at commit or landing is fixed at its cause on the branch, then run again. Never `--no-verify` or `SKIP=`,

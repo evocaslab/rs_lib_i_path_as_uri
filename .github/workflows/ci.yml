@@ -25,6 +25,8 @@ jobs:
         with:
           just-version: "1.59.0"
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - name: dev-flow rules
+        run: uvx prek run dev-flow --all-files
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: Hooks
         # pre-commit-update bumps hook revisions: not a CI check.
