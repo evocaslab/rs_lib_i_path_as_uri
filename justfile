@@ -62,3 +62,9 @@ rel-check tag="":
 [group('release')]
 rel-dry-run:
     scripts/quality/cargo.sh publish --dry-run --locked
+
+# Release preflight: the full gate, then the publish dry run; stops on any failure. It never tags or publishes:
+# release.yml does that from main (AGENTS.md "Release").
+[group('release')]
+release: q-check rel-dry-run
+    @echo "ready: land the version-bump pull request; release.yml tags and publishes from main"
