@@ -3,8 +3,8 @@
 [![CI](https://github.com/evocaslab/rs_lib_i_path_as_uri/actions/workflows/ci.yml/badge.svg)](https://github.com/evocaslab/rs_lib_i_path_as_uri/actions/workflows/ci.yml)
 [![crates.io](https://img.shields.io/crates/v/path_as_uri.svg)](https://crates.io/crates/path_as_uri)
 [![docs.rs](https://img.shields.io/docsrs/path_as_uri)](https://docs.rs/path_as_uri)
-[![license: ISC](https://img.shields.io/crates/l/path_as_uri.svg)](LICENSE.txt)
-[![MSRV](https://img.shields.io/crates/msrv/path_as_uri.svg)](Cargo.toml)
+[![license: ISC](https://img.shields.io/crates/l/path_as_uri.svg)](https://github.com/evocaslab/rs_lib_i_path_as_uri/blob/main/LICENSE.txt)
+[![MSRV](https://img.shields.io/crates/msrv/path_as_uri.svg)](https://github.com/evocaslab/rs_lib_i_path_as_uri/blob/main/Cargo.toml)
 
 Allows you to get the path of a file as a URI. That can be clicked in the terminal.
 
@@ -36,7 +36,7 @@ Three functions, from the most careful to the most optimistic:
 
 The minimum supported Rust version is in `Cargo.toml` (`rust-version`) and is checked in CI.
 
-## 🤔 Why?
+## Why?
 
 ### Why do I need this?
 
@@ -70,16 +70,16 @@ So, for me, it is easier to use a library that does it for me.
 
 ## Use with AI agents
 
-The repo ships one agent skill, [skills/path-as-uri/SKILL.md](skills/path-as-uri/SKILL.md): which function to call for
+The repo ships one agent skill, [skills/path-as-uri/SKILL.md](https://github.com/evocaslab/rs_lib_i_path_as_uri/blob/main/skills/path-as-uri/SKILL.md): which function to call for
 which case, and why a relative path is never converted. It runs no scripts and fetches nothing. Copy the
 `skills/path-as-uri` folder into your agent's skills directory (for Claude Code, `.claude/skills/`) to use it. The rules
-for agents that change this repo are in [AGENTS.md](AGENTS.md); the design is in [ARCHITECTURE.md](ARCHITECTURE.md).
+for agents that change this repo are in [AGENTS.md](https://github.com/evocaslab/rs_lib_i_path_as_uri/blob/main/AGENTS.md); the design is in [ARCHITECTURE.md](https://github.com/evocaslab/rs_lib_i_path_as_uri/blob/main/ARCHITECTURE.md).
 
 ## License
 
-ISC, see [LICENSE.txt](LICENSE.txt). The brand artwork in `brand/` is CC-BY-4.0 ([brand book](docs/brand.md)).
+ISC, see [LICENSE.txt](https://github.com/evocaslab/rs_lib_i_path_as_uri/blob/main/LICENSE.txt). The brand artwork in `brand/` is CC-BY-4.0 ([brand book](https://github.com/evocaslab/rs_lib_i_path_as_uri/blob/main/docs/brand.md)).
 
-## 🛠️ Dev
+## Dev
 
 Tools: [just](https://just.systems), [prek](https://github.com/j178/prek), Rust via rustup (the toolchain is pinned in
 `rust-toolchain.toml`), [cargo-deny](https://github.com/EmbarkStudios/cargo-deny).
@@ -90,10 +90,10 @@ just q-check     # the full gate: hooks (fmt, clippy, tests, docs), cargo deny, 
 just             # all recipes
 ```
 
-Release: a pull request that moves `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md) to the new version and bumps
+Release: a pull request that moves `[Unreleased]` in [CHANGELOG.md](https://github.com/evocaslab/rs_lib_i_path_as_uri/blob/main/CHANGELOG.md) to the new version and bumps
 `Cargo.toml`. When it lands on `main`, `.github/workflows/release.yml` sees the untagged version, runs the checks
 (including `cargo semver-checks`), publishes to crates.io by trusted publishing, and creates the `vX.Y.Z` tag and the
-GitHub release from the changelog. Rules for contributors and agents: [AGENTS.md](AGENTS.md).
+GitHub release from the changelog. Rules for contributors and agents: [AGENTS.md](https://github.com/evocaslab/rs_lib_i_path_as_uri/blob/main/AGENTS.md).
 
 CI (`.github/workflows/ci.yml`) runs on every pull request: the prek gate (format, clippy, tests, rustdoc, zizmor,
 markdownlint, gitleaks), tests and clippy on Linux, macOS and Windows, a check on the MSRV, `cargo deny` and a publish

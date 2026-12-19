@@ -26,6 +26,11 @@ use std::path::{Path, PathBuf};
 use thiserror::Error;
 use url::Url;
 
+// The README's example runs as a doc test. Its path is a Unix one, so not on Windows.
+#[cfg(all(doctest, unix))]
+#[doc = include_str!("../README.md")]
+struct ReadmeDoctests;
+
 /// A path that must be absolute (a relative path has no URI).
 pub type PathThatMustBeAbsolute = Path;
 
