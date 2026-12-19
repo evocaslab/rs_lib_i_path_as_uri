@@ -1,0 +1,40 @@
+# T4, once a day on `main`: the full gate (`just q-check`: hooks, cargo deny, cargo package) and the whole-history
+# secret scan. A red run blocks the next release, never a landing.
+# GitHub-hosted runner only (public repo); actions are pinned to a full commit SHA; the token can only read.
+name: nightly
+
+on:
+  schedule:
+    - cron: "53 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
+        with:
+          just-version: "1.59.0"
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: false
+      - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
+        with:
+          tool: cargo-deny@0.20.2
+      - run: uv tool install prek
+      - run: just q-check
+      - run: just q-secrets
+      # The hooks rewrite files; a change here means main is not what the gate would commit.
+      - run: git diff --exit-code
