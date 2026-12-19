@@ -83,6 +83,15 @@ repos:
         types: [rust]
         language: system
 
+      - id: cargo-shear
+        name: cargo shear (unused dependencies)
+        # The hook builds its own pinned copy, so CI needs no extra setup step.
+        entry: cargo-shear
+        language: rust
+        additional_dependencies: ["cli:cargo-shear:1.14.1"]
+        files: ^(.*\.rs|Cargo\.(toml|lock))$
+        pass_filenames: false
+
       - id: rust-tests
         name: Rust tests (unit and doc tests)
         entry: scripts/quality/cargo.sh test --locked --all-features
