@@ -111,6 +111,7 @@ Generated from `needs.yaml` (`needs render`).
 | `rustfmt` (tool) | develop, ci | required | format hook (component listed in rust-toolchain.toml) |
 | `cargo-clippy` (tool) | develop, ci | required | lint hook with -D warnings (component listed in rust-toolchain.toml) |
 | `cargo-deny` (tool) | develop, ci | required | just q-check runs cargo deny check; CI uses cargo-deny-action |
+| `cargo-shear` (tool) | develop | optional | unused-dependency check; the gate hook builds its own pinned copy, a local one is for running it by hand |
 | `git` (tool) | develop, ci, release | required | version control and tag-based release |
 | `just` (tool) | develop, ci | required | task runner for the q-check gate and dev recipes |
 | `prek` (tool) | develop, ci | required | runs the quality gate hooks (uvx prek in CI) |

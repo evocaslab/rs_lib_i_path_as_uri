@@ -35,6 +35,14 @@ needs:
     check: command
     fix: cargo install --locked cargo-deny
   - kind: tool
+    name: cargo-shear
+    contexts: [develop]
+    level: optional
+    why: unused-dependency check; the gate hook builds its own pinned copy, a local one is for running it by hand
+    fallback: run uvx prek run cargo-shear --all-files
+    check: command
+    fix: cargo install --locked cargo-shear
+  - kind: tool
     name: git
     contexts: [develop, ci, release]
     level: required
