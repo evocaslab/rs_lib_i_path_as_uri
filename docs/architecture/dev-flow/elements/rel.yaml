@@ -3,4 +3,4 @@ kind: component
 name: "Release gate and publish"
 tags: [tier, final]
 lane: Release
-description: "release.yml, when the Cargo.toml version has no vX.Y.Z tag: `just rel-check`, cargo test, cargo-semver-checks, publish dry run, then cargo publish by crates.io trusted publishing (environment `release`), then the tag and the GitHub release from the CHANGELOG.md section. `just release` is a local preflight (the gate, then a publish dry run); it never tags or publishes."
+description: "release.yml, when the Cargo.toml version has no vX.Y.Z tag: `just rel-check`, cargo test, cargo-semver-checks, publish dry run and a CodeQL scan (codeql.yml; a failed scan publishes nothing), then cargo publish by crates.io trusted publishing (environment `release`), then the tag and the GitHub release from the CHANGELOG.md section. `just release` is a local preflight (the gate, then a publish dry run); it never tags or publishes."
