@@ -28,7 +28,7 @@ use url::Url;
 
 // The README's example runs as a doc test. Its path is a Unix one, so not on Windows.
 #[cfg(all(doctest, unix))]
-#[doc = include_str!("../README.md")]
+#[doc = include_str!("../README.registry.md")]
 struct ReadmeDoctests;
 
 /// A path that must be absolute (a relative path has no URI).

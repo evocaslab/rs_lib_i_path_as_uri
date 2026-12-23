@@ -20,6 +20,8 @@ One library crate, no binary. `src/lib.rs` holds the three public functions and 
 ## Invariants
 
 - A relative path is never turned into a URI: `*_or_error` returns `PathAsUriError::NotAbsolute`, the short form panics with the path in the message.
+- No I/O: `src/lib.rs` uses no filesystem, network, process or environment API (`scripts/quality/boundaries.sh`,
+  run by `dossier check`).
 - Encoding is the `url` crate's job; the library never builds the string by concatenation.
 - No `unsafe`, no `unwrap` outside tests (`Cargo.toml [lints]`, the gate makes warnings errors).
 

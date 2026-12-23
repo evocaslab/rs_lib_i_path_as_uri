@@ -8,8 +8,8 @@ description = "Convert a path to a file:// URI, e.g. a clickable link for the te
 license = "ISC"
 documentation = "https://docs.rs/path_as_uri"
 repository = "https://github.com/evocaslab/rs_lib_i_path_as_uri"
-readme = "README.md"
-include = ["/src", "/README.md", "/LICENSE.txt", "/CHANGELOG.md"]
+readme = "README.registry.md"
+include = ["/src", "/README.registry.md", "/LICENSE.txt", "/CHANGELOG.md"]
 
 keywords = ["path", "uri", "url", "file-uri"]
 categories = ["filesystem"]

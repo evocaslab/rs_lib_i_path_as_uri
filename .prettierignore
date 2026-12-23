@@ -1,2 +1,5 @@
 # `brandforge build` output: a fixer would make it stale.
 brand/generated/
+
+# `dossier registry --write` output, the same.
+README.registry.md

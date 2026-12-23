@@ -4,6 +4,9 @@
 API: `get_path_as_uri_or_error`, `get_path_as_uri_string_or_error`, `get_path_as_uri_string` (`src/lib.rs`, tests in
 `src/tests.rs`). Edition 2024, MSRV in `Cargo.toml`, toolchain pinned in `rust-toolchain.toml`.
 
+- `README.registry.md` (what crates.io shows, and the README doc test) is generated: after editing `README.md` or the
+  version run `dossier registry --write`; README links to files of this repo stay relative. The `dossier` hook runs
+  `dossier check`.
 - The README is the front door: it starts with how to run the repo and is updated in the same commit as any change to a command, recipe, config key, check or layout; run its Quick start once before landing ([HQ docs-match-code](https://github.com/evocaslab/hq/blob/main/practices/docs-match-code.md#the-readme-is-the-front-door)).
 
 ## Commands
@@ -52,7 +55,7 @@ check` and `cargo package`. `just q-fast`: hooks only, no network. `just q-test`
 
 Version lives only in `Cargo.toml`. SemVer (while `0.x`: breaking or feature = minor, fix = patch). Releases are
 automatic: a release is a pull request that moves `[Unreleased]` in `CHANGELOG.md` to `## [X.Y.Z] - date`, bumps
-`Cargo.toml` and `Cargo.lock`, and lands on `main` with green CI. On every push to `main`, `release.yml` checks whether
+`Cargo.toml` and `Cargo.lock` (then `dossier registry --write`), and lands on `main` with green CI. On every push to `main`, `release.yml` checks whether
 `vX.Y.Z` is tagged; if not, it runs `just rel-check`, the tests, `cargo semver-checks` (the bump must match the API
 change against the last crates.io release) and a publish dry run, then `cargo publish` by crates.io trusted publishing
 (environment `release`), then creates the tag and the GitHub release from the changelog section. Never tag or publish
