@@ -69,6 +69,7 @@ All notable changes to this project are documented here. The format follows
 First release on crates.io. Its source is the commit tagged `v0.0.1` (that tag was made before the version was set to
 `0.1.0`); the tag `v0.1.0` points to the same commit.
 
-[Unreleased]: https://github.com/evocaslab/rs_lib_i_path_as_uri/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/evocaslab/rs_lib_i_path_as_uri/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/evocaslab/rs_lib_i_path_as_uri/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/evocaslab/rs_lib_i_path_as_uri/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/evocaslab/rs_lib_i_path_as_uri/releases/tag/v0.1.0
