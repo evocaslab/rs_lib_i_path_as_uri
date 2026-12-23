@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-23
+
 ### Changed
 
 - README: a light and dark banner with the crate's mark, built from `brand/`.
@@ -37,6 +39,10 @@ All notable changes to this project are documented here. The format follows
 - The `url` requirement is now `2.5.9`, the first release without
   [RUSTSEC-2026-0592](https://rustsec.org/advisories/RUSTSEC-2026-0592) (stack overflow in `Url::origin()` on nested
   `blob:` URLs).
+
+### Added
+
+- README states maturity and links the decision records and security policy
 
 ## [0.1.1] - 2026-10-25
 
