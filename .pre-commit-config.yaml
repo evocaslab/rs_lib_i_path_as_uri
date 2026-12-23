@@ -68,6 +68,14 @@ repos:
         additional_dependencies: ["evocaslab-needs==0.1.2"]
         files: ^(needs\.yaml|README\.md|\.github/workflows/.*)$
         pass_filenames: false
+      - id: dossier
+        # The documents of dossier.yaml, their links from the README and the generated README.registry.md.
+        name: dossier check
+        entry: dossier check
+        language: python
+        additional_dependencies: ["evocaslab-dossier==0.5.0"]
+        pass_filenames: false
+        always_run: true
       - id: rust-format
         name: Rust format
         entry: scripts/quality/cargo.sh fmt --all --

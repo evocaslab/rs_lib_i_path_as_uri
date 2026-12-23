@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The crate page shows `README.registry.md`, generated from `README.md` with links that point at the release tag.
+
 ## [0.2.0] - 2026-12-23
 
 ### Changed
