@@ -3,4 +3,4 @@ kind: component
 name: "T4 nightly (nightly.yml)"
 tags: [tier]
 lane: Nightly
-description: "`.github/workflows/nightly.yml`, daily 03:17 UTC: the prek hooks, cargo-deny against the current advisory database and a whole-history secret scan. Dependabot also opens weekly pull requests (actions, cargo, hooks; 7-day cooldown). CodeQL (codeql.yml) runs weekly, on demand and before a release, not on pull requests."
+description: "`.github/workflows/nightly.yml`, daily 03:17 UTC: the prek hooks, cargo-deny against the current advisory database and a whole-history secret scan. Dependabot also opens weekly pull requests (actions, cargo, hooks; 7-day cooldown)."
