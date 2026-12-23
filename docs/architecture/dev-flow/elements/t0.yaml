@@ -3,4 +3,4 @@ kind: component
 name: "T0 commit"
 tags: [tier]
 lane: Commit
-description: "prek hooks on the changed files once `just dev-hooks` installed them: file checks, rustfmt, clippy, cargo shear, tests, rustdoc, markdownlint, prettier, zizmor, gitleaks, justfile format, needs.yaml. Blocks the commit. The `dev-flow` hook runs `tierline check` on the flow's wiring."
+description: "prek hooks on the changed files once `just dev-hooks` installed them: file checks, rustfmt, clippy, cargo shear, tests, rustdoc, markdownlint, prettier, zizmor, gitleaks, justfile format, needs.yaml, `dossier check` (the repo's documents and the generated README.registry.md). Blocks the commit. The `dev-flow` hook runs `tierline check` on the flow's wiring."
