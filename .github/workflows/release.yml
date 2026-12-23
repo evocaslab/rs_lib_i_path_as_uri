@@ -70,8 +70,17 @@ jobs:
         uses: obi1kenobi/cargo-semver-checks-action@ca1782ea2c032f531b2c3fc696c447fa4962536d # v2.10
       - run: cargo publish --dry-run --locked
 
+  codeql:
+    # A failed scan publishes nothing.
+    needs: plan
+    if: needs.plan.outputs.release == 'true'
+    permissions:
+      contents: read
+      security-events: write # upload the results
+    uses: $/.github/workflows/codeql.yml
+
   publish:
-    needs: [plan, verify]
+    needs: [plan, verify, codeql]
     runs-on: ubuntu-latest
     # Trusted publishing: the crates.io publisher is owner evocaslab, repo rs_lib_i_path_as_uri, workflow release.yml,
     # environment release.

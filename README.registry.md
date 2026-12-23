@@ -114,7 +114,7 @@ version's tag. After a change to the README or the version, run `dossier registr
 
 Release: a pull request that moves `[Unreleased]` in [CHANGELOG.md](https://github.com/evocaslab/rs_lib_i_path_as_uri/blob/v0.2.0/CHANGELOG.md) to the new version and bumps
 `Cargo.toml`. When it lands on `main`, `.github/workflows/release.yml` sees the untagged version, runs the checks
-(including `cargo semver-checks`), publishes to crates.io by trusted publishing, and creates the `vX.Y.Z` tag and the
+(including `cargo semver-checks` and a CodeQL scan, which also runs weekly), publishes to crates.io by trusted publishing, and creates the `vX.Y.Z` tag and the
 GitHub release from the changelog. Rules for contributors and agents: [AGENTS.md](https://github.com/evocaslab/rs_lib_i_path_as_uri/blob/v0.2.0/AGENTS.md).
 
 CI (`.github/workflows/ci.yml`) runs on every pull request: the prek gate (format, clippy, tests, rustdoc, zizmor,
