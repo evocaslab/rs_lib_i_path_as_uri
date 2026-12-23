@@ -15,6 +15,8 @@
 
 Allows you to get the path of a file as a URI. That can be clicked in the terminal.
 
+Status: beta. Published on crates.io; while the version is `0.x`, a minor release may break the API.
+
 ## Install
 
 ```shell
@@ -74,6 +76,14 @@ But it will not work for all cases.
 For example, if you have a path with spaces in it, you need to encode it.
 
 So, for me, it is easier to use a library that does it for me.
+
+## Docs map
+
+- [ARCHITECTURE.md](https://github.com/evocaslab/rs_lib_i_path_as_uri/blob/main/ARCHITECTURE.md): how it is built.
+- [Decision records](https://github.com/evocaslab/rs_lib_i_path_as_uri/tree/main/docs/decisions/): choices made and why.
+- [User stories](https://github.com/evocaslab/rs_lib_i_path_as_uri/blob/main/docs/user-stories.md): who uses it and for what.
+- [CHANGELOG.md](https://github.com/evocaslab/rs_lib_i_path_as_uri/blob/main/CHANGELOG.md): what changed in each release.
+- [SECURITY.md](https://github.com/evocaslab/rs_lib_i_path_as_uri/blob/main/SECURITY.md): how to report a vulnerability.
 
 ## Use with AI agents
 
