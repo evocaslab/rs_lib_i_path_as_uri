@@ -8,11 +8,11 @@
 </picture>
 <!-- brand:end -->
 
-[![CI](https://github.com/evocaslab/rs_lib_i_path_as_uri/actions/workflows/ci.yml/badge.svg)](https://github.com/evocaslab/rs_lib_i_path_as_uri/actions/workflows/ci.yml)
-[![crates.io](https://img.shields.io/crates/v/path_as_uri.svg)](https://crates.io/crates/path_as_uri)
-[![docs.rs](https://img.shields.io/docsrs/path_as_uri)](https://docs.rs/path_as_uri)
-[![license: ISC](https://img.shields.io/crates/l/path_as_uri.svg)](https://github.com/evocaslab/rs_lib_i_path_as_uri/blob/v0.2.0/LICENSE.txt)
-[![MSRV](https://img.shields.io/crates/msrv/path_as_uri.svg)](https://github.com/evocaslab/rs_lib_i_path_as_uri/blob/v0.2.0/Cargo.toml)
+<!-- dossier:readme-badges:start -->
+
+[![CI](https://github.com/evocaslab/rs_lib_i_path_as_uri/actions/workflows/ci.yml/badge.svg)](https://github.com/evocaslab/rs_lib_i_path_as_uri/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/tag/evocaslab/rs_lib_i_path_as_uri?sort=semver&label=release)](https://github.com/evocaslab/rs_lib_i_path_as_uri/tags) [![License](https://img.shields.io/github/license/evocaslab/rs_lib_i_path_as_uri)](https://github.com/evocaslab/rs_lib_i_path_as_uri/blob/HEAD/LICENSE.txt) ![MSRV 1.85](https://img.shields.io/badge/MSRV-1.85-blue) [![Docs](https://img.shields.io/badge/docs-site-blue)](https://docs.rs/path_as_uri)
+
+<!-- dossier:readme-badges:end -->
 
 Allows you to get the path of a file as a URI. That can be clicked in the terminal.
 
