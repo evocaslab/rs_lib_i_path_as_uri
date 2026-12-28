@@ -14,6 +14,8 @@
 
 <!-- dossier:readme-badges:end -->
 
+[![crates.io](https://img.shields.io/crates/v/path_as_uri.svg)](https://crates.io/crates/path_as_uri)
+
 Allows you to get the path of a file as a URI. That can be clicked in the terminal.
 
 Status: beta. Published on crates.io; while the version is `0.x`, a minor release may break the API.
