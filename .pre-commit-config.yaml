@@ -73,7 +73,7 @@ repos:
         name: dossier check
         entry: dossier check
         language: python
-        additional_dependencies: ["evocaslab-dossier==0.5.0"]
+        additional_dependencies: ["evocaslab-dossier==0.8.2"]
         pass_filenames: false
         always_run: true
       - id: rust-format
