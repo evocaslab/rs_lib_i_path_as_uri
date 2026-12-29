@@ -120,8 +120,10 @@ Release: a pull request that moves `[Unreleased]` in [CHANGELOG.md](https://gith
 GitHub release from the changelog. Rules for contributors and agents: [AGENTS.md](https://github.com/evocaslab/rs_lib_i_path_as_uri/blob/v0.2.0/AGENTS.md).
 
 CI (`.github/workflows/ci.yml`) runs on every pull request: the prek gate (format, clippy, tests, rustdoc, zizmor,
-markdownlint, gitleaks), tests and clippy on Linux, macOS and Windows, a check on the MSRV, `cargo deny` and a publish
-dry run. The tests include property tests (proptest) over generated paths.
+markdownlint, gitleaks), a `bash -n` parse of the scripts under bash 3.2, tests and clippy on Linux and Windows, a
+check on the MSRV, `cargo deny` and a publish dry run. The tests include property tests (proptest) over generated
+paths. macOS tests and clippy run every night and before a release (`.github/workflows/nightly-macos.yml`), not on
+pull requests.
 
 ## Needs
 

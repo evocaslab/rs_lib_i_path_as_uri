@@ -3,4 +3,4 @@ kind: component
 name: "T3 CI on main"
 tags: [tier, final]
 lane: Main
-description: "No separate train: ci.yml again on the push (gate, deny, package, test matrix, msrv). release.yml starts on the same push and does not wait for it."
+description: "No separate train: ci.yml again on the push (gate with a bash 3.2 parse of the scripts, deny, package, Linux and Windows test matrix, msrv). release.yml starts on the same push and does not wait for it."
