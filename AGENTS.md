@@ -34,14 +34,14 @@ check` and `cargo package`. `just q-fast`: hooks only, no network. `just q-test`
   (kind: library published to crates.io; no T1; release by `release.yml`, tag `vX.Y.Z`); its path
   is the Atlas model `docs/architecture/dev-flow/`, updated with any change to a hook, workflow or release step.
 - T0 commit: the `prek` commit hooks. T1 push: none. T2 landing: a pull request with the required check `gate`. T3 after
-  merge: `ci.yml` and `release.yml` on `main` (the latter publishes an untagged version). T4 nightly: `nightly.yml` (hooks, cargo-deny and a history secret scan, daily). A red T3
-  or T4 blocks a deploy and a release tag, never a landing.
+  merge: `ci.yml` and `release.yml` on `main` (the latter publishes an untagged version). T4 nightly: `nightly.yml` (hooks, cargo-deny and a history secret scan, daily)
+  and `nightly-macos.yml` (macOS tests and clippy, daily and before a release). A red T3 or T4 blocks a deploy and a release tag, never a landing.
 - A refusal at commit or landing is fixed at its cause on the branch, then run again. Never `--no-verify` or `SKIP=`,
   never a hand-written push to main; a weakened gate needs a `Gate-change:` line.
 - WIP is committed and pushed to the work branch too. An unlanded or WIP branch merges `origin/main` first, then
   continues, and lands only by the dev flow.
 - Every public function documents `# Errors` / `# Panics` and has a doc test; the gate builds docs with warnings as errors.
-  Tests must pass on Linux, macOS and Windows (CI runs all three).
+  Tests must pass on Linux, macOS and Windows (CI runs Linux and Windows; macOS runs nightly and before a release).
 - Dependencies: caret requirements, `cargo update` in its own commit with the lock diff read; `cargo deny check` is clean.
   Dependabot has a 7-day cooldown. [tooling-and-deps](https://github.com/evocaslab/hq/blob/main/practices/tooling-and-deps.md),
   [supply-chain-security](https://github.com/evocaslab/hq/blob/main/practices/supply-chain-security.md)
