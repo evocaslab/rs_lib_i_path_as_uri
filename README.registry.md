@@ -45,7 +45,9 @@ Three functions, from the most careful to the most optimistic:
 
 - `get_path_as_uri_or_error` returns a `url::Url` or an error.
 - `get_path_as_uri_string_or_error` returns a `String` or an error.
-- `get_path_as_uri_string` returns a `String` and panics on a relative path.
+- `get_path_as_uri_string` returns a `String` and panics if the path is relative or cannot be represented as a
+  `file://` URI (for example, on Windows, a non-disk/non-UNC prefix such as a device-namespace path, an invalid UNC
+  host, or invalid UTF-8).
 
 The minimum supported Rust version is in `Cargo.toml` (`rust-version`) and is checked in CI.
 
@@ -104,7 +106,8 @@ ISC, see [LICENSE.txt](https://github.com/evocaslab/rs_lib_i_path_as_uri/blob/v0
 ## Dev
 
 Tools: [just](https://just.systems), [prek](https://github.com/j178/prek), Rust via rustup (the toolchain is pinned in
-`rust-toolchain.toml`), [cargo-deny](https://github.com/EmbarkStudios/cargo-deny).
+`rust-toolchain.toml`), [cargo-deny](https://github.com/EmbarkStudios/cargo-deny),
+[dossier](https://github.com/evocaslab/dossier) (`uv tool install evocaslab-dossier`).
 
 ```shell
 just dev-hooks   # install the git hook (once per clone)
@@ -113,8 +116,8 @@ just             # all recipes
 ```
 
 `README.md` links by relative path; crates.io gets the generated `README.registry.md`, with absolute links of the
-version's tag. After a change to the README or the version, run `dossier registry --write`
-([dossier](https://github.com/evocaslab/dossier); the `dossier` hook of the gate fails on a stale copy).
+version's tag. After a change to the README or the version, run `dossier registry --write` (the `dossier` hook of the
+gate fails on a stale copy).
 
 Release: a pull request that moves `[Unreleased]` in [CHANGELOG.md](https://github.com/evocaslab/rs_lib_i_path_as_uri/blob/v0.2.0/CHANGELOG.md) to the new version and bumps
 `Cargo.toml`. When it lands on `main`, `.github/workflows/release.yml` sees the untagged version, runs the checks
@@ -144,6 +147,7 @@ Generated from `needs.yaml` (`needs render`).
 | `just` (tool) | develop, ci | required | task runner for the q-check gate and dev recipes |
 | `prek` (tool) | develop, ci | required | runs the quality gate hooks (uvx prek in CI) |
 | `uv` (tool) | develop, ci | required | runs the needs app and prek |
+| `dossier` (tool) | develop | required | regenerates README.registry.md (dossier registry --write); the gate hook installs its own pinned copy |
 | `node` (tool) | develop, ci | required | markdownlint and prettier hooks need Node.js on PATH |
 | `jq` (tool) | develop, ci, release | required | just rel-check and the msrv CI job read the version from cargo metadata |
 | `gh` (tool) | develop, release | optional | pull requests, issues and checking CI runs |

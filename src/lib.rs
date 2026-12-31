@@ -20,7 +20,8 @@
 //!
 //! - [`get_path_as_uri_or_error`]: a [`Url`] or an error.
 //! - [`get_path_as_uri_string_or_error`]: a [`String`] or an error.
-//! - [`get_path_as_uri_string`]: a [`String`], panics on a relative path.
+//! - [`get_path_as_uri_string`]: a [`String`], panics if the path is not absolute or cannot be
+//!   represented as a `file://` URI.
 
 use std::path::{Path, PathBuf};
 use thiserror::Error;
@@ -55,8 +56,9 @@ pub type PathThatMustBeAbsolute = Path;
 pub enum PathAsUriError {
     /// The path is not absolute, or cannot be represented as a `file://` URI on this platform.
     ///
-    /// `Url::from_file_path` rejects relative paths and, on Windows, paths longer than
-    /// 260 characters or containing null bytes.
+    /// `Url::from_file_path` rejects relative paths and, on Windows, paths whose prefix is not a
+    /// disk or UNC prefix (such as device-namespace paths), UNC paths with an invalid host, or
+    /// paths containing invalid UTF-8.
     #[error("Path is not absolute or cannot be represented as a URI: '{}'", path.display())]
     NotAbsolute {
         /// The path that could not be converted.
@@ -135,7 +137,8 @@ pub fn get_path_as_uri_string_or_error(
 ///
 /// # Panics
 ///
-/// Panics if the path is not absolute. Use [`get_path_as_uri_string_or_error`] to handle that case.
+/// Panics if the path is not absolute or cannot be represented as a `file://` URI (see
+/// [`PathAsUriError::NotAbsolute`]). Use [`get_path_as_uri_string_or_error`] to handle that case.
 ///
 /// # Examples
 ///
@@ -154,7 +157,7 @@ pub fn get_path_as_uri_string(path: &PathThatMustBeAbsolute) -> PathAsUriAsStrin
         clippy::expect_used,
         reason = "the documented panicking variant; the fallible one is get_path_as_uri_string_or_error"
     )]
-    get_path_as_uri_string_or_error(path).expect("the path must be absolute")
+    get_path_as_uri_string_or_error(path).expect("path must be absolute and a valid file:// URI")
 }
 
 #[cfg(test)]

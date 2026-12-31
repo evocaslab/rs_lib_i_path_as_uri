@@ -13,6 +13,7 @@ All notable changes to this project are documented here. The format follows
 ### Fixed
 
 - README: the example notes that Windows paths need a drive or UNC prefix (a leading `/` alone is not absolute on Windows).
+- README and docs: document all cases where `get_path_as_uri_string` panics (and `Url::from_file_path` fails on Windows), remove the inaccurate 260-character and null-byte claim from `PathAsUriError`, clarify the panic message, and list `dossier` in the dev tools and `needs.yaml`.
 
 ## [0.2.0] - 2026-12-23
 

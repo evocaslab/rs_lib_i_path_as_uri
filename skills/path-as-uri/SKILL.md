@@ -17,7 +17,7 @@ Add the crate with `cargo add path_as_uri`, then pick one function by how the ca
 
 1. Make the path absolute first (`std::path::absolute` or `canonicalize`); a relative path is never converted.
 2. In library code or anywhere input is not trusted, use an `*_or_error` function and handle the error.
-3. Use the short `get_path_as_uri_string` only where the path is known to be absolute.
+3. Use the short `get_path_as_uri_string` only where the path is known to be absolute and representable as a `file://` URI (on Windows, a UTF-8 disk or UNC path).
 4. Do not build `file://` strings by hand: spaces and special characters need encoding, which the crate does.
 
 ## Rules
