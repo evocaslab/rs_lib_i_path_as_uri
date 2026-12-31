@@ -68,6 +68,7 @@ In different small apps.
 So I created this library.
 
 For now, it is a relatively simple wrapper around the [url](https://crates.io/crates/url) library.
+How it compares, and when to use `url` directly: [WHY.md](https://github.com/evocaslab/rs_lib_i_path_as_uri/blob/main/WHY.md).
 
 ### Why just don't concatenate the string?
 
