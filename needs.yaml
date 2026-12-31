@@ -72,6 +72,13 @@ needs:
     check: command
     fix: curl -LsSf https://astral.sh/uv/install.sh | sh # omma:ignore agent-pipe-to-shell install hint text, never run by a script
   - kind: tool
+    name: dossier
+    contexts: [develop]
+    level: required
+    why: regenerates README.registry.md (dossier registry --write); the gate hook installs its own pinned copy
+    check: command
+    fix: uv tool install evocaslab-dossier
+  - kind: tool
     name: node
     contexts: [develop, ci]
     level: required
