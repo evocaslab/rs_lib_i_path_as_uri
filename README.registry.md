@@ -33,7 +33,8 @@ use path_as_uri::get_path_as_uri_string;
 use std::path::Path;
 
 fn main() {
-    // The path must be absolute.
+    // The path must be absolute (on Windows, a drive or UNC path such as
+    // r"C:\path\to\file with spaces.txt"; a leading `/` alone is not absolute).
     let path = Path::new("/path/to/file with spaces.txt");
     let uri = get_path_as_uri_string(path);
     println!("URI: {uri}"); // URI: file:///path/to/file%20with%20spaces.txt

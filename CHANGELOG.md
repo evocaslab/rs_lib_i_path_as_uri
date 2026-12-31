@@ -10,6 +10,10 @@ All notable changes to this project are documented here. The format follows
 
 - The crate page shows `README.registry.md`, generated from `README.md` with links that point at the release tag.
 
+### Fixed
+
+- README: the example notes that Windows paths need a drive or UNC prefix (a leading `/` alone is not absolute on Windows).
+
 ## [0.2.0] - 2026-12-23
 
 ### Changed
