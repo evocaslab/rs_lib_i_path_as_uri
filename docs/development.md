@@ -15,7 +15,7 @@ version's tag. After a change to the README or the version, run `dossier registr
 gate fails on a stale copy).
 
 Release: a pull request that moves `[Unreleased]` in [CHANGELOG.md](../CHANGELOG.md) to the new version and bumps
-`Cargo.toml`. When it lands on `main`, `.github/workflows/release.yml` sees the untagged version, runs the checks
+`Cargo.toml` (and with it `Cargo.lock`; the checks run with `--locked`). When it lands on `main`, `.github/workflows/release.yml` sees the untagged version, runs the checks
 (including `cargo semver-checks`), publishes to crates.io by trusted publishing, and creates the `vX.Y.Z` tag and the
 GitHub release from the changelog. Rules for contributors and agents: [AGENTS.md](../AGENTS.md).
 

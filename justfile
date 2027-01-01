@@ -58,7 +58,7 @@ rel-check tag="":
     grep -q "^## \[$version\]" CHANGELOG.md || { echo "CHANGELOG.md has no section for $version" >&2; exit 1; }
     echo "ok: $tag"
 
-# Dry-run of the publish (no upload). The real publish runs from the tag in CI (release.yml).
+# Dry-run of the publish (no upload). The real publish runs from main in CI (release.yml).
 [group('release')]
 rel-dry-run:
     scripts/quality/cargo.sh publish --dry-run --locked
