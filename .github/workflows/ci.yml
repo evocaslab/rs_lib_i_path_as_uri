@@ -4,6 +4,17 @@ on:
   push:
     branches: [main]
   pull_request:
+  # autofix.yml calls the gate on its own commit: a push with GITHUB_TOKEN starts no run.
+  workflow_call:
+    inputs:
+      ref:
+        description: The commit to gate (empty means the commit of the event).
+        type: string
+        required: false
+      base:
+        description: A branch to merge into `ref` before the gate, as a pull request run does (empty means none).
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -19,12 +30,28 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.ref }}
           persist-credentials: false
           fetch-depth: 0
+      # A conflict fails the gate. The merge stays on the runner.
+      - name: Merge the base branch
+        if: inputs.base != ''
+        shell: bash
+        env:
+          BASE: ${{ inputs.base }}
+        run: git -c user.name=gate -c user.email=gate@localhost merge --no-edit "origin/$BASE"
       - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
         with:
           just-version: "1.59.0"
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      # macOS system bash is 3.2 and macOS is not part of this gate: parse the scripts with that bash here.
+      - name: bash 3.2 (the macOS system bash version)
+        run: |
+          docker run --rm -v "$PWD:/src:ro" -w /src \
+            bash:3.2@sha256:cf0cad9724a4ef6abc3a94e83bb3b7622770ed3063f4a4827339c0ab62d2b643 \
+            bash -c 'for f in scripts/quality/*.sh; do echo "bash -n $f"; bash -n "$f" || exit 1; done'
+      - name: dev-flow rules
+        run: uvx prek run dev-flow --all-files
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: Hooks
         # pre-commit-update bumps hook revisions: not a CI check.
@@ -37,8 +64,17 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.ref }}
+          fetch-depth: 0
           persist-credentials: false
-      - uses: EmbarkStudios/cargo-deny-action@81891abc19297b21343b15ef67dc61e4aea74fda # v2.1.4
+      # A conflict fails the gate. The merge stays on the runner.
+      - name: Merge the base branch
+        if: inputs.base != ''
+        shell: bash
+        env:
+          BASE: ${{ inputs.base }}
+        run: git -c user.name=gate -c user.email=gate@localhost merge --no-edit "origin/$BASE"
+      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
 
   package:
     # What crates.io would receive: file list and a build from the packaged sources.
@@ -46,21 +82,40 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.ref }}
+          fetch-depth: 0
           persist-credentials: false
+      # A conflict fails the gate. The merge stays on the runner.
+      - name: Merge the base branch
+        if: inputs.base != ''
+        shell: bash
+        env:
+          BASE: ${{ inputs.base }}
+        run: git -c user.name=gate -c user.email=gate@localhost merge --no-edit "origin/$BASE"
       - run: cargo package --locked --list
       - run: cargo publish --dry-run --locked
 
   test:
-    # The library reads paths and the executable location: test every platform.
+    # The library reads paths and the executable location: test every platform. macOS runs nightly and before a
+    # release (nightly-macos.yml), not here: GitHub often gives no macOS runner, and that turned runs red.
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.ref }}
+          fetch-depth: 0
           persist-credentials: false
+      # A conflict fails the gate. The merge stays on the runner.
+      - name: Merge the base branch
+        if: inputs.base != ''
+        shell: bash
+        env:
+          BASE: ${{ inputs.base }}
+        run: git -c user.name=gate -c user.email=gate@localhost merge --no-edit "origin/$BASE"
       - run: cargo test --locked
       # Platform-only code (cfg(windows) tests, for example) is linted only on its platform.
       - run: cargo clippy --locked --all-targets --all-features -- -D warnings
@@ -71,7 +126,16 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.ref }}
+          fetch-depth: 0
           persist-credentials: false
+      # A conflict fails the gate. The merge stays on the runner.
+      - name: Merge the base branch
+        if: inputs.base != ''
+        shell: bash
+        env:
+          BASE: ${{ inputs.base }}
+        run: git -c user.name=gate -c user.email=gate@localhost merge --no-edit "origin/$BASE"
       - name: Read rust-version
         id: msrv
         run: echo "version=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[0].rust_version')" >> "$GITHUB_OUTPUT"

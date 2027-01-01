@@ -15,11 +15,13 @@ flowchart LR
 
 ## Containers
 
-One library crate, no binary. `src/lib.rs` holds the three public functions and `PathAsUriError` (via `thiserror`); `src/tests.rs` holds the unit tests. Every public function has a doc test, so the README example and the docs.rs page run in CI on Linux, macOS and Windows.
+One library crate, no binary. `src/lib.rs` holds the three public functions and `PathAsUriError` (via `thiserror`); `src/tests.rs` holds the unit tests. Every public function has a doc test, so the README example and the docs.rs page run in CI. Their Unix path examples run on Linux and macOS only.
 
 ## Invariants
 
 - A relative path is never turned into a URI: `*_or_error` returns `PathAsUriError::NotAbsolute`, the short form panics with the path in the message.
+- No I/O: `src/lib.rs` uses no filesystem, network, process or environment API (`scripts/quality/boundaries.sh`,
+  run by `dossier check`).
 - Encoding is the `url` crate's job; the library never builds the string by concatenation.
 - No `unsafe`, no `unwrap` outside tests (`Cargo.toml [lints]`, the gate makes warnings errors).
 

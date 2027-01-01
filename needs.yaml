@@ -1,6 +1,6 @@
 # What this repo needs, by context. Schema and rules: HQ practices/needs-by-context.md.
-# Check:  scripts/needs.py lint && scripts/needs.py check --context develop
-# Render: scripts/needs.py render   (the README table between the needs markers)
+# Check:  needs lint && needs check --context develop
+# Render: needs render   (the README table between the needs markers)
 version: 1
 needs:
   - kind: tool
@@ -35,6 +35,14 @@ needs:
     check: command
     fix: cargo install --locked cargo-deny
   - kind: tool
+    name: cargo-shear
+    contexts: [develop]
+    level: optional
+    why: unused-dependency check; the gate hook builds its own pinned copy, a local one is for running it by hand
+    fallback: run uvx prek run cargo-shear --all-files
+    check: command
+    fix: cargo install --locked cargo-shear
+  - kind: tool
     name: git
     contexts: [develop, ci, release]
     level: required
@@ -60,9 +68,16 @@ needs:
     name: uv
     contexts: [develop, ci]
     level: required
-    why: runs scripts/needs.py and prek
+    why: runs the needs app and prek
     check: command
-    fix: curl -LsSf https://astral.sh/uv/install.sh | sh # bulwark:ignore agent-pipe-to-shell install hint text, never run by a script
+    fix: curl -LsSf https://astral.sh/uv/install.sh | sh # omma:ignore agent-pipe-to-shell install hint text, never run by a script
+  - kind: tool
+    name: dossier
+    contexts: [develop]
+    level: required
+    why: regenerates README.registry.md (dossier registry --write); the gate hook installs its own pinned copy
+    check: command
+    fix: uv tool install evocaslab-dossier
   - kind: tool
     name: node
     contexts: [develop, ci, release]

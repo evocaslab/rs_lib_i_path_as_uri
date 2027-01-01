@@ -128,6 +128,26 @@ fn windows_path_without_drive_is_rejected() {
     assert!(error.to_string().contains(r"\path\to\file.txt"), "{error}");
 }
 
+#[cfg(windows)]
+#[test]
+fn windows_device_namespace_path_is_rejected() {
+    // A device-namespace prefix is neither a disk nor a UNC prefix.
+    let error = get_path_as_uri_or_error(Path::new(r"\\.\COM42")).unwrap_err();
+    assert!(error.to_string().contains(r"\\.\COM42"), "{error}");
+    let result = panic::catch_unwind(|| get_path_as_uri_string(Path::new(r"\\.\COM42")));
+    result.unwrap_err();
+}
+
+#[cfg(windows)]
+#[test]
+fn windows_long_path_over_260_chars_is_converted() {
+    // Url::from_file_path has no 260-character MAX_PATH limit.
+    let name = "a".repeat(300);
+    let path = format!(r"C:\{name}");
+    let uri_string = get_path_as_uri_string(Path::new(&path));
+    assert_eq!(uri_string, format!("file:///C:/{name}"));
+}
+
 /// A file or folder name: no separator, never `.` or `..` (those are not stored as path segments).
 fn segment() -> impl Strategy<Value = String> {
     proptest::string::string_regex(platform::SEGMENT)

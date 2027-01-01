@@ -1,6 +1,6 @@
 [package]
 name = "path_as_uri"
-version = "0.1.1"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.85"
 
@@ -8,8 +8,8 @@ description = "Convert a path to a file:// URI, e.g. a clickable link for the te
 license = "ISC"
 documentation = "https://docs.rs/path_as_uri"
 repository = "https://github.com/evocaslab/rs_lib_i_path_as_uri"
-readme = "README.md"
-include = ["/src", "/README.md", "/LICENSE.txt", "/CHANGELOG.md"]
+readme = "README.registry.md"
+include = ["/src", "/README.registry.md", "/LICENSE.txt", "/CHANGELOG.md"]
 
 keywords = ["path", "uri", "url", "file-uri"]
 categories = ["filesystem"]
@@ -18,7 +18,7 @@ categories = ["filesystem"]
 thiserror = "2"
 url = "2.5.9"
 
-# Strict lints: https://github.com/evocaslab/hq/blob/main/practices/rust-service.md#lints
+# Strict lints.
 # pedantic, nursery and cargo as groups; restriction lints picked one by one (never the group).
 [lints.rust]
 unsafe_code = "forbid"

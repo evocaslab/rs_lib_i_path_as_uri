@@ -32,6 +32,8 @@ repos:
     rev: v0.10.0
     hooks:
       - id: pre-commit-update
+        # Manual stage: a commit must not move hook revisions.
+        stages: [manual]
 
   - repo: https://github.com/JoC0de/pre-commit-prettier
     rev: v3.10.3
@@ -59,13 +61,21 @@ repos:
     # Rust hooks. Installed with rustup (rust-toolchain.toml pins the compiler).
     hooks:
       - id: needs-fresh
-        # needs.yaml lints, matches the ci workflow, and the README table is current.
+        # needs.yaml lints, matches the ci workflow, and the docs/needs.md is current.
         name: needs.yaml is current
-        entry: bash -c 'scripts/needs.py lint && scripts/needs.py ci &&
-          scripts/needs.py render --check'
-        language: system
-        files: ^(needs\.yaml|README\.md|\.github/workflows/.*|scripts/needs\.py)$
+        entry: bash -c 'needs lint && needs ci && needs render --check'
+        language: python
+        additional_dependencies: ["evocaslab-needs==0.2.0"]
+        files: ^(needs\.yaml|README\.md|docs/needs\.md|\.github/workflows/.*)$
         pass_filenames: false
+      - id: dossier
+        # The documents of dossier.yaml, their links from the README and the generated README.registry.md.
+        name: dossier check
+        entry: dossier check
+        language: python
+        additional_dependencies: ["evocaslab-dossier==0.8.2"]
+        pass_filenames: false
+        always_run: true
       - id: rust-format
         name: Rust format
         entry: scripts/quality/cargo.sh fmt --all --
@@ -76,11 +86,19 @@ repos:
       - id: rust-clippy
         name: Rust clippy
         # Lints are warn in Cargo.toml [lints]; the gate turns every warning into an error.
-        entry: scripts/quality/cargo.sh clippy --locked --all-targets
-          --all-features -- -D warnings
+        entry: scripts/quality/cargo.sh clippy --locked --all-targets --all-features -- -D warnings
         pass_filenames: false
         types: [rust]
         language: system
+
+      - id: cargo-shear
+        name: cargo shear (unused dependencies)
+        # The hook builds its own pinned copy, so CI needs no extra setup step.
+        entry: cargo-shear
+        language: rust
+        additional_dependencies: ["cli:cargo-shear:1.14.1"]
+        files: ^(.*\.rs|Cargo\.(toml|lock))$
+        pass_filenames: false
 
       - id: rust-tests
         name: Rust tests (unit and doc tests)
@@ -91,8 +109,27 @@ repos:
 
       - id: rust-doc
         name: Rust doc (broken links are errors)
-        entry: env RUSTDOCFLAGS=-Dwarnings scripts/quality/cargo.sh doc --locked
-          --no-deps --all-features
+        entry: env RUSTDOCFLAGS=-Dwarnings scripts/quality/cargo.sh doc --locked --no-deps --all-features
         pass_filenames: false
         types: [rust]
         language: system
+
+  - repo: local
+    hooks:
+      - id: dev-flow
+        # The rules of dev-flow.toml and the "Development flow" lines of AGENTS.md (HQ practices/dev-flow.md).
+        name: dev-flow
+        entry: tierline check
+        language: python
+        additional_dependencies: ["evocaslab-tierline==0.5.0"]
+        pass_filenames: false
+        always_run: true
+  - repo: local
+    hooks:
+      - id: no-backlog-files
+        # Items live in the backlog hub: no docs/backlog item file in a commit.
+        name: no backlog item files
+        entry: tierline backlog-files
+        language: python
+        additional_dependencies: ["evocaslab-tierline==0.6.0"]
+        files: ^docs/backlog/B-[^/]*\.md$
