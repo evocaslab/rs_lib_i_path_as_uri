@@ -60,8 +60,16 @@ On Windows, a device path, an invalid UNC host and invalid UTF-8 are unusable to
 - [SECURITY.md](https://github.com/evocaslab/rs_lib_i_path_as_uri/blob/v0.2.0/SECURITY.md): how to report a vulnerability
 - [Develop](https://github.com/evocaslab/rs_lib_i_path_as_uri/blob/v0.2.0/docs/development.md): tools, gate, release; [ARCHITECTURE.md](https://github.com/evocaslab/rs_lib_i_path_as_uri/blob/v0.2.0/ARCHITECTURE.md),
   [decisions](https://github.com/evocaslab/rs_lib_i_path_as_uri/blob/v0.2.0/docs/decisions), [user stories](https://github.com/evocaslab/rs_lib_i_path_as_uri/blob/v0.2.0/docs/user-stories.md), [needs](https://github.com/evocaslab/rs_lib_i_path_as_uri/blob/v0.2.0/docs/needs.md)
-- AI agents: copy the folder of [skills/path-as-uri/SKILL.md](https://github.com/evocaslab/rs_lib_i_path_as_uri/blob/v0.2.0/skills/path-as-uri/SKILL.md) into your agent's skills
-  folder to use the crate; [AGENTS.md](https://github.com/evocaslab/rs_lib_i_path_as_uri/blob/v0.2.0/AGENTS.md) has the rules for changing it
+
+## Use with AI agents 🤖
+
+Copy the folder of [the skill](https://github.com/evocaslab/rs_lib_i_path_as_uri/blob/v0.2.0/skills/path-as-uri/SKILL.md) into your agent's skills folder: it says which function fits
+which case. The rules for changing the crate are in [AGENTS.md](https://github.com/evocaslab/rs_lib_i_path_as_uri/blob/v0.2.0/AGENTS.md).
+
+## How this is built
+
+Most of this code and documentation is written by AI coding agents under the maintainer's direction. Every change passes
+the repository's automated checks before it lands; not every line is reviewed by a person.
 
 ## License 📄
 
