@@ -63,8 +63,20 @@ rel-check tag="":
 rel-dry-run:
     scripts/quality/cargo.sh publish --dry-run --locked
 
-# Release preflight: the full gate, then the publish dry run; stops on any failure. It never tags or publishes:
-# release.yml does that from main (AGENTS.md "Release").
+# With a version (X.Y.Z) it also runs rel-check and fails when the tag exists.
+# It never tags or publishes: release.yml does that from main.
+# Release preflight: the full gate, then a publish dry run (optional X.Y.Z: also version and tag checks).
 [group('release')]
-release: q-check rel-dry-run
-    @echo "ready: land the version-bump pull request; release.yml tags and publishes from main"
+release version="": q-check rel-dry-run
+    #!/usr/bin/env bash
+    set -euo pipefail
+    version="{{ version }}"
+    if [[ -n "$version" ]]; then
+        just rel-check "v$version"
+        tags="$(git ls-remote --tags origin "refs/tags/v$version")"
+        if [[ -n "$tags" ]]; then
+            echo "v$version is already tagged: bump the version" >&2
+            exit 1
+        fi
+    fi
+    echo "ready: land the version-bump pull request; release.yml tags and publishes from main"

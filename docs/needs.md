@@ -8,16 +8,16 @@ Check this machine: `uvx --from evocaslab-needs needs check --context develop`.
 | Need | Kind | Level | Contexts | Why |
 | --- | --- | --- | --- | --- |
 | `cargo` | 🔧 tool | ❗ required | develop, test, ci, release | builds, tests and packages the crate; the compiler is pinned by rust-toolchain.toml |
-| `rustfmt` | 🔧 tool | ❗ required | develop, ci | format hook (component listed in rust-toolchain.toml) |
-| `cargo-clippy` | 🔧 tool | ❗ required | develop, ci | lint hook with -D warnings (component listed in rust-toolchain.toml) |
-| `cargo-deny` | 🔧 tool | ❗ required | develop, ci | just q-check runs cargo deny check; CI uses cargo-deny-action |
+| `rustfmt` | 🔧 tool | ❗ required | develop, ci, release | format hook (component listed in rust-toolchain.toml) |
+| `cargo-clippy` | 🔧 tool | ❗ required | develop, ci, release | lint hook with -D warnings (component listed in rust-toolchain.toml) |
+| `cargo-deny` | 🔧 tool | ❗ required | develop, ci, release | just q-check runs cargo deny check; CI uses cargo-deny-action |
 | `cargo-shear` | 🔧 tool | ➕ optional | develop | unused-dependency check; the gate hook builds its own pinned copy, a local one is for running it by hand |
 | `git` | 🔧 tool | ❗ required | develop, ci, release | version control and tag-based release |
-| `just` | 🔧 tool | ❗ required | develop, ci | task runner for the q-check gate and dev recipes |
-| `prek` | 🔧 tool | ❗ required | develop, ci | runs the quality gate hooks (uvx prek in CI) |
+| `just` | 🔧 tool | ❗ required | develop, ci, release | task runner for the q-check gate and dev recipes |
+| `prek` | 🔧 tool | ❗ required | develop, ci, release | runs the quality gate hooks (uvx prek in CI) |
 | `uv` | 🔧 tool | ❗ required | develop, ci | runs the needs app and prek |
 | `dossier` | 🔧 tool | ❗ required | develop | regenerates README.registry.md (dossier registry --write); the gate hook installs its own pinned copy |
-| `node` | 🔧 tool | ❗ required | develop, ci | markdownlint and prettier hooks need Node.js on PATH |
+| `node` | 🔧 tool | ❗ required | develop, ci, release | markdownlint and prettier hooks need Node.js on PATH |
 | `jq` | 🔧 tool | ❗ required | develop, ci, release | just rel-check and the msrv CI job read the version from cargo metadata |
 | `gh` | 🔧 tool | ➕ optional | develop, release | pull requests, issues and checking CI runs |
 | `crates.io,static.crates.io,index.crates.io` | 🌐 network | ❗ required | develop, test, ci, release | cargo fetches dependencies; the release workflow publishes by trusted publishing |

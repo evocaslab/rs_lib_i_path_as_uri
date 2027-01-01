@@ -7,6 +7,7 @@ Tools ([all needs](needs.md)): [just](https://just.systems), [prek](https://gith
 ```shell
 just dev-hooks   # install the git hook (once per clone)
 just q-check     # the full gate: hooks (fmt, clippy, tests, docs), cargo deny, cargo package
+just release X.Y.Z  # before a release: the gate and release checks; publishes nothing
 just             # all recipes
 ```
 

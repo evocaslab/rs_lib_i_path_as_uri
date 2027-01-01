@@ -60,6 +60,8 @@ automatic: a release is a pull request that moves `[Unreleased]` in `CHANGELOG.m
 change against the last crates.io release) and a publish dry run, then `cargo publish` by crates.io trusted publishing
 (environment `release`), then creates the tag and the GitHub release from the changelog section. Never tag or publish
 by hand (`just release`, the gate plus a dry run, only); a version that is already tagged is never released again.
+Before the release pull request, run `just release X.Y.Z` on its committed branch: it adds `rel-check` and a free-tag
+check to the preflight.
 [releases-and-versions](https://github.com/evocaslab/hq/blob/main/practices/releases-and-versions.md)
 
 - `needs.yaml` states what the repo needs per context; add a need in the same commit that introduces it.
