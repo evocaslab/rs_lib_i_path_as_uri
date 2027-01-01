@@ -61,12 +61,12 @@ repos:
     # Rust hooks. Installed with rustup (rust-toolchain.toml pins the compiler).
     hooks:
       - id: needs-fresh
-        # needs.yaml lints, matches the ci workflow, and the README table is current.
+        # needs.yaml lints, matches the ci workflow, and the docs/needs.md is current.
         name: needs.yaml is current
         entry: bash -c 'needs lint && needs ci && needs render --check'
         language: python
-        additional_dependencies: ["evocaslab-needs==0.1.2"]
-        files: ^(needs\.yaml|README\.md|\.github/workflows/.*)$
+        additional_dependencies: ["evocaslab-needs==0.2.0"]
+        files: ^(needs\.yaml|README\.md|docs/needs\.md|\.github/workflows/.*)$
         pass_filenames: false
       - id: dossier
         # The documents of dossier.yaml, their links from the README and the generated README.registry.md.

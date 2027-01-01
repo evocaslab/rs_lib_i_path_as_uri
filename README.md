@@ -15,17 +15,17 @@
 
 [![crates.io](https://img.shields.io/crates/v/path_as_uri.svg)](https://crates.io/crates/path_as_uri)
 
-Allows you to get the path of a file as a URI. That can be clicked in the terminal.
+Turns an absolute path into a `file://` link that you can click in the terminal.
 
-Status: beta. Published on crates.io; while the version is `0.x`, a minor release may break the API.
+Status: beta. While the version is `0.x`, a minor release may break the API.
 
-## Install
+## Install 📦
 
 ```shell
 cargo add path_as_uri
 ```
 
-## Example
+## Use 🚀
 
 ```rust
 use path_as_uri::get_path_as_uri_string;
@@ -40,117 +40,36 @@ fn main() {
 }
 ```
 
-Three functions, from the most careful to the most optimistic:
+Gluing `file://` in front of a path breaks on spaces and other special characters; this crate encodes them. It is a thin
+wrapper around [url](https://crates.io/crates/url): if you already use that, you may not need it ([WHY.md](WHY.md)).
 
-- `get_path_as_uri_or_error` returns a `url::Url` or an error.
-- `get_path_as_uri_string_or_error` returns a `String` or an error.
-- `get_path_as_uri_string` returns a `String` and panics if the path is relative or cannot be represented as a
-  `file://` URI (for example, on Windows, a non-disk/non-UNC prefix such as a device-namespace path, an invalid UNC
-  host, or invalid UTF-8).
+| Function                          | Returns    | For a relative or unusable path |
+| --------------------------------- | ---------- | ------------------------------- |
+| `get_path_as_uri_or_error`        | `url::Url` | an error                        |
+| `get_path_as_uri_string_or_error` | `String`   | an error                        |
+| `get_path_as_uri_string`          | `String`   | panics                          |
 
-The minimum supported Rust version is in `Cargo.toml` (`rust-version`) and is checked in CI.
+On Windows, a device path, an invalid UNC host and invalid UTF-8 are unusable too. The oldest supported Rust is the
+`rust-version` in `Cargo.toml`, checked in CI.
 
-## Why?
+## Docs 📚
 
-### Why do I need this?
+- [API on docs.rs](https://docs.rs/path_as_uri)
+- [CHANGELOG.md](CHANGELOG.md): what changed in each release
+- [SECURITY.md](SECURITY.md): how to report a vulnerability
+- [Develop](docs/development.md): tools, gate, release; [ARCHITECTURE.md](ARCHITECTURE.md),
+  [decisions](docs/decisions/), [user stories](docs/user-stories.md), [needs](docs/needs.md)
 
-In some apps, I want to provide a clickable path to a file in the terminal from the app.
+## Use with AI agents 🤖
 
-Uri is a working solution for this.
+Copy the folder of [the skill](skills/path-as-uri/SKILL.md) into your agent's skills folder: it says which function fits
+which case. The rules for changing the crate are in [AGENTS.md](AGENTS.md).
 
-In Python, you can make a similar solution using `pathlib` module:
+## How this is built
 
-- <https://docs.python.org/3/library/pathlib.html#pathlib.Path.as_uri>
+Most of this code and documentation is written by AI coding agents under the maintainer's direction. Every change passes
+the repository's automated checks before it lands; not every line is reviewed by a person.
 
-### Why do I need this library?
-
-I'm tired of some repeatable boilerplate code.
-I just want to call the function and get the result.
-In different small apps.
-
-So I created this library.
-
-For now, it is a relatively simple wrapper around the [url](https://crates.io/crates/url) library.
-How it compares, and when to use `url` directly: [WHY.md](https://github.com/evocaslab/rs_lib_i_path_as_uri/blob/main/WHY.md).
-
-### Why just don't concatenate the string?
-
-Yes, you can try to concatenate your path with `file://` prefix.
-
-But it will not work for all cases.
-
-For example, if you have a path with spaces in it, you need to encode it.
-
-So, for me, it is easier to use a library that does it for me.
-
-## Docs map
-
-- [ARCHITECTURE.md](ARCHITECTURE.md): how it is built.
-- [Decision records](docs/decisions/): choices made and why.
-- [User stories](docs/user-stories.md): who uses it and for what.
-- [CHANGELOG.md](CHANGELOG.md): what changed in each release.
-- [SECURITY.md](SECURITY.md): how to report a vulnerability.
-
-## Use with AI agents
-
-The repo ships one agent skill, [skills/path-as-uri/SKILL.md](skills/path-as-uri/SKILL.md): which function to call for
-which case, and why a relative path is never converted. It runs no scripts and fetches nothing. Copy the
-`skills/path-as-uri` folder into your agent's skills directory (for Claude Code, `.claude/skills/`) to use it. The rules
-for agents that change this repo are in [AGENTS.md](AGENTS.md); the design is in [ARCHITECTURE.md](ARCHITECTURE.md).
-
-## License
+## License 📄
 
 ISC, see [LICENSE.txt](LICENSE.txt). The brand artwork in `brand/` is CC-BY-4.0 ([brand book](docs/brand.md)).
-
-## Dev
-
-Tools: [just](https://just.systems), [prek](https://github.com/j178/prek), Rust via rustup (the toolchain is pinned in
-`rust-toolchain.toml`), [cargo-deny](https://github.com/EmbarkStudios/cargo-deny),
-[dossier](https://github.com/evocaslab/dossier) (`uv tool install evocaslab-dossier`).
-
-```shell
-just dev-hooks   # install the git hook (once per clone)
-just q-check     # the full gate: hooks (fmt, clippy, tests, docs), cargo deny, cargo package
-just             # all recipes
-```
-
-`README.md` links by relative path; crates.io gets the generated `README.registry.md`, with absolute links of the
-version's tag. After a change to the README or the version, run `dossier registry --write` (the `dossier` hook of the
-gate fails on a stale copy).
-
-Release: a pull request that moves `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md) to the new version and bumps
-`Cargo.toml`. When it lands on `main`, `.github/workflows/release.yml` sees the untagged version, runs the checks
-(including `cargo semver-checks`), publishes to crates.io by trusted publishing, and creates the `vX.Y.Z` tag and the
-GitHub release from the changelog. Rules for contributors and agents: [AGENTS.md](AGENTS.md).
-
-CI (`.github/workflows/ci.yml`) runs on every pull request: the prek gate (format, clippy, tests, rustdoc, zizmor,
-markdownlint, gitleaks), a `bash -n` parse of the scripts under bash 3.2, tests and clippy on Linux and Windows, a
-check on the MSRV, `cargo deny` and a publish dry run. The tests include property tests (proptest) over generated
-paths. macOS tests and clippy run every night and before a release (`.github/workflows/nightly-macos.yml`), not on
-pull requests.
-
-## Needs
-
-Generated from `needs.yaml` (`needs render`).
-
-<!-- prettier-ignore-start -->
-<!-- needs:begin (generated by scripts/needs.py render; do not edit) -->
-| Need | Contexts | Level | Why |
-| --- | --- | --- | --- |
-| `cargo` (tool) | develop, test, ci, release | required | builds, tests and packages the crate; the compiler is pinned by rust-toolchain.toml |
-| `rustfmt` (tool) | develop, ci | required | format hook (component listed in rust-toolchain.toml) |
-| `cargo-clippy` (tool) | develop, ci | required | lint hook with -D warnings (component listed in rust-toolchain.toml) |
-| `cargo-deny` (tool) | develop, ci | required | just q-check runs cargo deny check; CI uses cargo-deny-action |
-| `cargo-shear` (tool) | develop | optional | unused-dependency check; the gate hook builds its own pinned copy, a local one is for running it by hand |
-| `git` (tool) | develop, ci, release | required | version control and tag-based release |
-| `just` (tool) | develop, ci | required | task runner for the q-check gate and dev recipes |
-| `prek` (tool) | develop, ci | required | runs the quality gate hooks (uvx prek in CI) |
-| `uv` (tool) | develop, ci | required | runs the needs app and prek |
-| `dossier` (tool) | develop | required | regenerates README.registry.md (dossier registry --write); the gate hook installs its own pinned copy |
-| `node` (tool) | develop, ci | required | markdownlint and prettier hooks need Node.js on PATH |
-| `jq` (tool) | develop, ci, release | required | just rel-check and the msrv CI job read the version from cargo metadata |
-| `gh` (tool) | develop, release | optional | pull requests, issues and checking CI runs |
-| `crates.io,static.crates.io,index.crates.io` (network) | develop, test, ci, release | required | cargo fetches dependencies; the release workflow publishes by trusted publishing |
-| `github.com` (network) | develop, ci, release | required | prek downloads the hook repositories; CI and the release run there |
-<!-- needs:end -->
-<!-- prettier-ignore-end -->

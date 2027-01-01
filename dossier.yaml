@@ -22,6 +22,10 @@ parts:
   trust:
     present: [LICENSE.txt, SECURITY.md]
   help:
-    exempt: one maintainer; how to change the repo is in the README and AGENTS.md
+    exempt: one maintainer; how to change the repo is in docs/development.md and AGENTS.md
   agents:
     present: [AGENTS.md, skills/path-as-uri/SKILL.md]
+# The README stays a front page: a warning of `readme-shape` fails here, and the limit may only go down.
+readme_shape:
+  max_lines: 80
+  strict: true

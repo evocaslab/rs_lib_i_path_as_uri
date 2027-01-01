@@ -3,3 +3,5 @@ brand/generated/
 
 # `dossier registry --write` output, the same.
 README.registry.md
+# Written by `needs render`.
+docs/needs.md
