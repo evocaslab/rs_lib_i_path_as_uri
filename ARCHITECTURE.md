@@ -15,7 +15,7 @@ flowchart LR
 
 ## Containers
 
-One library crate, no binary. `src/lib.rs` holds the three public functions and `PathAsUriError` (via `thiserror`); `src/tests.rs` holds the unit tests. Every public function has a doc test, so the README example and the docs.rs page run in CI on Linux, macOS and Windows.
+One library crate, no binary. `src/lib.rs` holds the three public functions and `PathAsUriError` (via `thiserror`); `src/tests.rs` holds the unit tests. Every public function has a doc test, so the README example and the docs.rs page run in CI. Their Unix path examples run on Linux and macOS only.
 
 ## Invariants
 
